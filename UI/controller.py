@@ -66,18 +66,19 @@ class Controller:
             return
 
         soglia = float(self._view.txt_soglia.value) #prendo il valore soglia inserito dall'utente nella view
-        cammino_min = self._model.cammino_minimo_con_nx(soglia)
+        cammino_min_nx = self._model.cammino_minimo_con_nx(soglia)
+        cammino_min_ric = self._model.cammino_minimo_ricorsione(soglia)
 
         self._view.lista_visualizzazione_3.controls.clear()
-        if not cammino_min:
+        if not cammino_min_nx:
             self._view.lista_visualizzazione_3.controls.append(
                 ft.Text("nessun cammino minimo trovato")
             )
         else:
             self._view.lista_visualizzazione_3.controls.append(ft.Text("Cammino minimo:"))
-            for i in range(len(cammino_min) - 1):
-                magazzino1 = cammino_min[i]
-                magazzino2 = cammino_min[i + 1]
+            for i in range(len(cammino_min_nx) - 1):
+                magazzino1 = cammino_min_nx[i]
+                magazzino2 = cammino_min_nx[i + 1]
                 peso = self._model.G[magazzino1][magazzino2]["weight"]
                 self._view.lista_visualizzazione_3.controls.append(
                     ft.Text(f"{magazzino1} -> {magazzino2} [peso: {peso}]")

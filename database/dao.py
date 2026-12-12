@@ -32,7 +32,7 @@ class DAO:
                 )
                 result[magazzino.id] = magazzino
         except Exception as e:
-            print(f"Errore durante la query get_stazioni: {e}")
+            print(f"Errore durante la query get_magazzini: {e}")
             result = None
         finally:
             cursor.close()
@@ -65,7 +65,7 @@ class DAO:
                 )
                 result[rotta.id] = rotta
         except Exception as e:
-            print(f"Errore durante la query get_tratte: {e}")
+            print(f"Errore durante la query get_rotte: {e}")
             result = None
         finally:
             cursor.close()

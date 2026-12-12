@@ -143,6 +143,8 @@ class Model:
             parziale = [nodo_partenza]
             self.ricorsione(parziale, soglia)
 
+        return self._soluzioneMigliore
+
 
     def ricorsione(self, parziale, soglia):
         #(caso base): caso in cui ho almeno 2 archi (3 nodi)
@@ -151,7 +153,6 @@ class Model:
             if peso < self._pesoMigliore: #se il peso corrente è minore del peso migliore
                 self._pesoMigliore = peso
                 self._soluzioneMigliore = copy.deepcopy(parziale) #salvo una copia del parziale(perchè parziale verrà poi modificato)
-                return
 
         #altrimenti esploro i vicini dell'ultimo magazzino
         ultimo = parziale[-1]

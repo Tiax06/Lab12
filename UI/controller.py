@@ -60,4 +60,27 @@ class Controller:
 
     """Implementare la parte di ricerca del cammino minimo"""
     # TODO
+    def handle_cammino_minimo(self, e):
+        """Callback per il pulsante 'Cammino minimo'."""
+        if getattr(self._model, "G", None) is None: #se il grafo non esiste, esco
+            return
+
+        soglia = float(self._view.txt_soglia.value) #prendo il valore soglia inserito dall'utente nella view
+        cammino_min = self._model.cammino_minimo_con_nx(soglia)
+
+        self._view.lista_visualizzazione_3.controls.clear()
+        if not cammino_min:
+            self._view.lista_visualizzazione_3.controls.append(
+                ft.Text("nessun cammino minimo trovato")
+            )
+        else:
+            self._view.lista_visualizzazione_3.controls.append(ft.Text("Cammino minimo:"))
+            for i in range(len(cammino_min) - 1):
+                magazzino1 = cammino_min[i]
+                magazzino2 = cammino_min[i + 1]
+                peso = self._model.G[magazzino1][magazzino2]["weight"]
+                self._view.lista_visualizzazione_3.controls.append(
+                    ft.Text(f"{magazzino1} -> {magazzino2} [peso: {peso}]")
+                )
+        self._view.page.update()
 
